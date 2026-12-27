@@ -1,22 +1,21 @@
 Summary:	hfst-ospell library and toy commandline tester
 Summary(pl.UTF-8):	Biblioteka hfst-ospell i program testowy
 Name:		hfst-ospell
-Version:	0.5.3
-Release:	4
+Version:	0.5.4
+Release:	1
 License:	Apache v2.0
 Group:		Applications/Text
 #Source0Download: https://github.com/hfst/hfst-ospell/releases
 Source0:	https://github.com/hfst/hfst-ospell/archive/v%{version}/hfstospell-%{version}.tar.gz
-# Source0-md5:	a24167e120746209b4096f199f1f7bb6
+# Source0-md5:	01bd2b84d852b5034d7e30360750de8e
 Patch0:		%{name}-demos.patch
-Patch1:		gcc-13.patch
 URL:		http://hfst.github.io/
 BuildRequires:	autoconf >= 2.62
 BuildRequires:	automake >= 1:1.11
 BuildRequires:	libarchive-devel >= 3.0.1
 BuildRequires:	libicu-devel >= 4
-# -std=c++14
-BuildRequires:	libstdc++-devel >= 6:5.0
+# -std=c++17
+BuildRequires:	libstdc++-devel >= 6:7
 BuildRequires:	libtool >= 2:2.2.6
 BuildRequires:	libxml++2-devel >= 2.10.0
 BuildRequires:	pkgconfig
@@ -65,7 +64,6 @@ Statyczna biblioteka hfst-ospell.
 %prep
 %setup -q
 %patch -P0 -p1
-%patch -P1 -p1
 
 %build
 %{__libtoolize}
@@ -98,7 +96,7 @@ rm -rf $RPM_BUILD_ROOT
 
 %files
 %defattr(644,root,root,755)
-%doc AUTHORS ChangeLog NEWS README
+%doc AUTHORS ChangeLog NEWS README.md
 %attr(755,root,root) %{_bindir}/hfst-ispell
 %attr(755,root,root) %{_bindir}/hfst-ospell
 %attr(755,root,root) %{_bindir}/hfst-ospell-cicling
@@ -106,15 +104,16 @@ rm -rf $RPM_BUILD_ROOT
 %attr(755,root,root) %{_bindir}/hfst-ospell-lrec2013
 %attr(755,root,root) %{_bindir}/hfst-ospell-norvig
 %attr(755,root,root) %{_bindir}/hfst-ospell-office
+%attr(755,root,root) %{_bindir}/hfst-ospell-predict
 %attr(755,root,root) %{_bindir}/hfst-ospell-survey
-%attr(755,root,root) %{_libdir}/libhfstospell.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libhfstospell.so.11
+%{_libdir}/libhfstospell.so.*.*.*
+%ghost %{_libdir}/libhfstospell.so.11
 %{_mandir}/man1/hfst-ospell.1*
 %{_mandir}/man1/hfst-ospell-office.1*
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libhfstospell.so
+%{_libdir}/libhfstospell.so
 %{_includedir}/ZHfstOspeller*.h
 %{_includedir}/hfst-ol.h
 %{_includedir}/hfstol-stdafx.h
