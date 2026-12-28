@@ -17,9 +17,10 @@ BuildRequires:	libicu-devel >= 4
 # -std=c++17
 BuildRequires:	libstdc++-devel >= 6:7
 BuildRequires:	libtool >= 2:2.2.6
+# or tinyxml2 >= 1.0.8 < 3 (with --without-libxmlpp --with-tinyxml2)
 BuildRequires:	libxml++2-devel >= 2.10.0
 BuildRequires:	pkgconfig
-Requires:	libxml++2 >= 2.10.0
+Requires:	libxml++2%{?_isa} >= 2.10.0
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -37,11 +38,11 @@ pisowni.
 Summary:	Header files for hfst-ospell library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki hfst-ospell
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	libarchive-devel >= 3.0.1
-Requires:	libicu-devel >= 4
-Requires:	libstdc++-devel >= 6:5.0
-Requires:	libxml++2-devel >= 2.10.0
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	libarchive-devel%{?_isa} >= 3.0.1
+Requires:	libicu-devel%{?_isa} >= 4
+Requires:	libstdc++-devel%{?_isa} >= 6:7
+Requires:	libxml++2-devel%{?_isa} >= 2.10.0
 
 %description devel
 Header files for hfst-ospell library.
@@ -53,7 +54,7 @@ Pliki nagłówkowe biblioteki hfst-ospell.
 Summary:	Static hfst-ospell library
 Summary(pl.UTF-8):	Statyczna biblioteka hfst-ospell
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static hfst-ospell library.
@@ -67,7 +68,7 @@ Statyczna biblioteka hfst-ospell.
 
 %build
 %{__libtoolize}
-%{__aclocal}
+%{__aclocal} -I m4
 %{__autoconf}
 %{__autoheader}
 %{__automake}
@@ -77,6 +78,7 @@ Statyczna biblioteka hfst-ospell.
 	ZIP=/usr/bin/zip \
 	--enable-extra-demos \
 	--disable-silent-rules
+
 %{__make}
 
 %install
